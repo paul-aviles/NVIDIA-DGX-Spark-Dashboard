@@ -12,6 +12,7 @@ See License.txt
 const dashboard = document.getElementById("dashboard");
 
 const graphSettings = {
+    enp7s7: true,
     scale: true,
     grid: true,
     cpuCores: false
@@ -25,6 +26,7 @@ try {
     graphSettings.grid = saved.grid !== false;
     // CPU core details are collapsed by default.
     graphSettings.cpuCores = saved.cpuCores === true;
+    graphSettings.enp7s7 = saved.enp7s7 !== false;
 } catch (_) {}
 
 const graphToolbar = document.createElement("div");
@@ -77,6 +79,7 @@ function addGraphToggle(label, setting) {
 addGraphToggle("Scale", "scale");
 addGraphToggle("Grid", "grid");
 addGraphToggle("CPU cores", "cpuCores");
+addGraphToggle("enP7s7 traffic", "enp7s7");
 
 if (dashboard && dashboard.parentNode) {
     dashboard.parentNode.insertBefore(graphToolbar, dashboard);
@@ -561,6 +564,9 @@ ws.onmessage = event => {
         history[n.node].net ||= {};
 
         (n.netifs || []).forEach(iface => {
+            if (!graphSettings.enp7s7 && iface.name && iface.name.includes("enP7s7")) {
+                return;
+            }
             const speedGbps = num(iface.speed_mbps) / 1000;
             const rxPct = Math.max(0, num(iface.rx_util_pct));
             const txPct = Math.max(0, num(iface.tx_util_pct));
