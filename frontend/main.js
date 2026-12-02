@@ -774,7 +774,7 @@ ws.onmessage = event => {
             ).toFixed(2);
 
             const label =
-                `Disk: ${d.mount} [Total: ${totalGiB} GiB | Used: ${usedGiB} GiB] IO R ${io.read_value} ${io.read_unit} W ${io.write_value} ${io.write_unit}`;
+                `Disk: ${d.mount} [Total: ${totalGiB} GiB | Used: ${usedGiB} GiB]<br>IO R ${io.read_value} ${io.read_unit} W ${io.write_value} ${io.write_unit}`;
 
             const item = document.createElement("div");
 
