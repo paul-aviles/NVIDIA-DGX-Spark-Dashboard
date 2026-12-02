@@ -13,7 +13,7 @@ node, and renders CPU, memory, GPU, disk, and network stats with
 sparklines and usage bars.
 
 > Author: Paul Aviles\
-> Version: 0.2.6\
+> Version: 0.2.7\
 > License: CC-BY-NC-ND-4.0
 
 ------------------------------------------------------------------------
