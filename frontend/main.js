@@ -79,7 +79,7 @@ function addGraphToggle(label, setting) {
 addGraphToggle("Scale", "scale");
 addGraphToggle("Grid", "grid");
 addGraphToggle("CPU cores", "cpuCores");
-addGraphToggle("enP7s7 traffic", "enp7s7");
+addGraphToggle("enP7s7", "enp7s7");
 
 if (dashboard && dashboard.parentNode) {
     dashboard.parentNode.insertBefore(graphToolbar, dashboard);
